@@ -19,6 +19,14 @@ jobs:
         with:
           submodules: true
           lfs: false
+
+      # Ensure Node.js v20.19 is installed for the build
+      - name: Setup Node.js 20.19
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: 'npm' # optional: enables npm caching
+
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
